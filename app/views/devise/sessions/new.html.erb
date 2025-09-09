@@ -1,0 +1,67 @@
+<div class="hero min-h-[calc(100vh-4rem)] bg-gradient-to-br from-primary/10 to-base-200">
+  <div class="hero-content flex-col">
+    <div class="text-center">
+      <div class="mb-4 flex justify-center">
+        <div class="w-14 h-14 bg-primary rounded-xl flex items-center justify-center shadow-md">
+          <span class="text-primary-content font-bold text-lg">R</span>
+        </div>
+      </div>
+      <h1 class="text-3xl font-bold">
+        Bienvenido de vuelta
+      </h1>
+      <p class="py-2 text-base-content/70">
+        Inicia sesión en tu cuenta de Railsteroid Starter
+      </p>
+    </div>
+
+    <div class="card bg-base-100 shadow-2xl w-full max-w-md mt-8">
+      <div class="card-body">
+        <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+          <div class="mb-3">
+            <label class="label mb-1" for="user_email">Correo electrónico</label>
+            <%= f.email_field :email, 
+                id: "user_email",
+                autofocus: true, 
+                autocomplete: "email",
+                required: true,
+                placeholder: "tu@ejemplo.com",
+                class: "input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" %>
+          </div>
+
+          <div class="mb-3">
+            <div class="flex justify-between items-center mb-1">
+              <label class="label" for="user_password">Contraseña</label>
+              <%= link_to "¿Olvidaste tu contraseña?", new_password_path(resource_name), 
+                  class: "link link-primary text-sm" %>
+            </div>
+            <%= f.password_field :password, 
+                id: "user_password",
+                autocomplete: "current-password",
+                required: true,
+                placeholder: "••••••••",
+                class: "input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" %>
+          </div>
+
+          <% if devise_mapping.rememberable? %>
+            <div class="mb-3">
+              <label class="label cursor-pointer justify-start">
+                <%= f.check_box :remember_me, class: "checkbox checkbox-primary" %>
+                <span class="label-text ml-2">Recordarme</span>
+              </label>
+            </div>
+          <% end %>
+
+          <div class="mt-6">
+            <%= f.submit "Iniciar sesión", 
+                class: "btn btn-primary w-full" %>
+          </div>
+        <% end %>
+
+        <div class="divider"></div>
+        <div class="text-center">
+          <%= render "devise/shared/links" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

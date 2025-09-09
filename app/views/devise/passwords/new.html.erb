@@ -1,0 +1,46 @@
+<div class="hero min-h-[calc(100vh-4rem)] bg-gradient-to-br from-primary/10 to-base-200">
+  <div class="hero-content flex-col">
+    <div class="text-center">
+      <div class="mb-4 flex justify-center">
+        <div class="w-14 h-14 bg-primary rounded-xl flex items-center justify-center shadow-md">
+          <span class="text-primary-content font-bold text-lg">M</span>
+        </div>
+      </div>
+      <h1 class="text-3xl font-bold">
+        ¿Olvidaste tu contraseña?
+      </h1>
+      <p class="py-2 text-base-content/70">
+        Te enviaremos instrucciones para restablecerla
+      </p>
+    </div>
+
+    <div class="card bg-base-100 shadow-2xl w-full max-w-md mt-8">
+      <div class="card-body">
+        <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
+
+          <div class="mb-3">
+            <label class="label mb-1" for="user_email">Correo electrónico</label>
+            <%= f.email_field :email, 
+                id: "user_email",
+                autofocus: true, 
+                autocomplete: "email",
+                required: true,
+                placeholder: "tu@ejemplo.com",
+                class: "input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" %>
+          </div>
+
+          <div class="mt-6">
+            <%= f.submit "Enviar instrucciones", 
+                class: "btn btn-primary w-full" %>
+          </div>
+        <% end %>
+
+        <div class="divider"></div>
+        <div class="text-center">
+          <%= render "devise/shared/links" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

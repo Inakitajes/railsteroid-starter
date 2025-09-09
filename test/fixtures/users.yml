@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: "user1@example.com"
+  username: "user1"
+  encrypted_password: "$2a$12$KjByjqQYqQYqQYqQYqQYqO"
+
+two:
+  email: "user2@example.com"
+  username: "user2"
+  encrypted_password: "$2a$12$KjByjqQYqQYqQYqQYqQYqO"

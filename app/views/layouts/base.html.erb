@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html data-theme="cupcake">
+  <head>
+    <title>Railsteroid Starter</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <script>
+      // Theme toggle functionality
+      window.toggleTheme = function() {
+        console.log("Fallback toggle called");
+        const isDark = document.documentElement.classList.contains("dark");
+        const moonIcon = document.querySelector(".moon-icon");
+        const sunIcon = document.querySelector(".sun-icon");
+        
+        if (isDark) {
+          document.documentElement.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+          console.log("Switched to light mode");
+          if (moonIcon && sunIcon) {
+            moonIcon.style.display = "block";
+            sunIcon.style.display = "none";
+          }
+        } else {
+          document.documentElement.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+          console.log("Switched to dark mode");
+          if (moonIcon && sunIcon) {
+            moonIcon.style.display = "none";
+            sunIcon.style.display = "block";
+          }
+        }
+      }
+
+
+      // Initialize theme on load
+      window.addEventListener('DOMContentLoaded', function() {
+        console.log("DOM loaded");
+        console.log("Theme controller element exists:", !!document.querySelector('[data-controller="theme"]'));
+        console.log("Toggle button exists:", !!document.querySelector('[data-theme-target="toggle"]'));
+        console.log("Current theme class:", document.documentElement.className);
+        
+        // Initialize theme if no Stimulus controller is working
+        const savedTheme = localStorage.getItem("theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        
+        if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+          document.documentElement.classList.add("dark");
+          const moonIcon = document.querySelector(".moon-icon");
+          const sunIcon = document.querySelector(".sun-icon");
+          if (moonIcon && sunIcon) {
+            moonIcon.style.display = "none";
+            sunIcon.style.display = "block";
+          }
+        } else {
+          document.documentElement.classList.remove("dark");
+          const moonIcon = document.querySelector(".moon-icon");
+          const sunIcon = document.querySelector(".sun-icon");
+          if (moonIcon && sunIcon) {
+            moonIcon.style.display = "block";
+            sunIcon.style.display = "none";
+          }
+        }
+      });
+    </script>
+  </head>
+  <body class="min-h-screen font-sans antialiased" style="background-color: var(--color-background);" data-controller="theme">
+    <%= yield %>
+  </body>
+</html>
